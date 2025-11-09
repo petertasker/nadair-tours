@@ -1,16 +1,22 @@
 <?php
+
 namespace controller;
 
-use models\Database;
+use Exception;
+use JetBrains\PhpStorm\NoReturn;
 use models\Booking;
+use models\Database;
 use models\Tour;
 
 class BookingController
 {
-    private $db;
-    private $booking;
-    private $tour;
+    private Database $db;
+    private Booking $booking;
+    private Tour $tour;
 
+    /**
+     * @throws Exception
+     */
     public function __construct()
     {
         $this->db = new Database();
@@ -20,7 +26,7 @@ class BookingController
     }
 
 
-    public function showForm()
+    public function showForm(): void
     {
         $tours = $this->tour->getAll();
         $tour_id = $_GET['tour_id'] ?? null;
@@ -35,11 +41,11 @@ class BookingController
     }
 
 
-    public function create()
+    #[NoReturn]
+    public function create(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['book'])) {
             $this->redirect('/booking.php');
-            return;
         }
 
         $tour_id = (int)($_POST['tour_id'] ?? 0);
@@ -51,14 +57,12 @@ class BookingController
 
         if ($tour_id <= 0 || $customer_name === '' || $customer_email === '' || $booking_date === '') {
             $this->redirect('/booking.php?error=invalid_data');
-            return;
         }
 
 
         $tour = $this->tour->getById($tour_id);
         if (!$tour) {
             $this->redirect('/booking.php?error=tour_not_found');
-            return;
         }
 
         $total_price = $tour['price'] * $number_of_people;
@@ -78,11 +82,14 @@ class BookingController
         }
     }
 
-    private function redirect($url)
+
+    #[NoReturn]
+    private function redirect($url): void
     {
         header("Location: /~gvb23154" . $url);
         exit;
     }
+
 
     public function __destruct()
     {

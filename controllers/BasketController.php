@@ -1,21 +1,27 @@
 <?php
+
 namespace controller;
 
 require_once __DIR__ . '/../config/config.php';
 
-use models\Database;
-use models\Tour;
+use Exception;
+use JetBrains\PhpStorm\NoReturn;
 use models\Basket;
 use models\Booking;
+use models\Database;
+use models\Tour;
 
 class BasketController
 {
-    private $db;
-    private $tour;
-    private $basket;
-    private $booking;
+    private Database $db;
+    private Tour $tour;
+    private Basket $basket;
+    private Booking $booking;
 
 
+    /**
+     * @throws Exception
+     */
     public function __construct()
     {
         $this->db = new Database();
@@ -26,7 +32,7 @@ class BasketController
     }
 
 
-    public function index()
+    public function index(): void
     {
         $basketItems = $this->basket->getItems();
         $basketTotal = $this->basket->getTotal();
@@ -36,11 +42,11 @@ class BasketController
     }
 
 
-    public function add()
+    #[NoReturn]
+    public function add(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['add_to_basket'])) {
             redirect('/tours');
-            return;
         }
 
         $tour_id = (int)($_POST['tour_id'] ?? 0);
@@ -50,14 +56,12 @@ class BasketController
 
         if ($tour_id <= 0 || $booking_date === '') {
             redirect('/tours?error=invalid_data');
-            return;
         }
 
 
         $tour = $this->tour->getById($tour_id);
         if (!$tour) {
             redirect('/tours?error=tour_not_found');
-            return;
         }
 
 
@@ -73,11 +77,11 @@ class BasketController
     }
 
 
-    public function remove()
+    #[NoReturn]
+    public function remove(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['remove_key'])) {
             redirect('/basket');
-            return;
         }
 
         $key = $_POST['remove_key'];
@@ -87,11 +91,11 @@ class BasketController
     }
 
 
-    public function update()
+    #[NoReturn]
+    public function update(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['update_basket'])) {
             redirect('/basket');
-            return;
         }
 
         $quantities = $_POST['quantity'] ?? [];
@@ -107,16 +111,15 @@ class BasketController
     }
 
 
-    public function checkout()
+    #[NoReturn]
+    public function checkout(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['checkout'])) {
             redirect('/basket');
-            return;
         }
 
         if ($this->basket->isEmpty()) {
             redirect('/basket?error=empty_basket');
-            return;
         }
 
         $customer_name = trim($_POST['customer_name'] ?? '');
@@ -124,7 +127,6 @@ class BasketController
 
         if ($customer_name === '' || $customer_email === '') {
             redirect('/basket?error=missing_info');
-            return;
         }
 
         // Create bookings for each basket item
@@ -147,6 +149,7 @@ class BasketController
 
         redirect('/basket?success=checkout&bookings=' . implode(',', $bookingIds));
     }
+
 
     public function __destruct()
     {

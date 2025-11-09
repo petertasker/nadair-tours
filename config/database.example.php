@@ -1,5 +1,5 @@
 <?php
-
+// rename this to database.php!
 return [
     'host' => 'localhost:3306',
     'username' => 'your_username',

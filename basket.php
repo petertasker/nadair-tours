@@ -15,16 +15,12 @@ $action = $_GET['action'] ?? 'index';
 switch ($action) {
     case 'add':
         $controller->add();
-        break;
     case 'remove':
         $controller->remove();
-        break;
     case 'update':
         $controller->update();
-        break;
     case 'checkout':
         $controller->checkout();
-        break;
     case 'index':
     default:
         $controller->index();

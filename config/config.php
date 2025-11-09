@@ -1,13 +1,17 @@
 <?php
 
-const BASE_URL = '/~gvb23154';
-const BASE_PATH = __DIR__ . '/..';
+use JetBrains\PhpStorm\NoReturn;
 
-function url($path = '') {
+const BASE_URL = '/~gvb23154';
+
+function url($path = ''): string
+{
     return BASE_URL . $path;
 }
 
-function redirect($path) {
+#[NoReturn]
+function redirect($path): void
+{
     header("Location: " . url($path));
     exit;
 }

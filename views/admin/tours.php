@@ -20,7 +20,7 @@ if (!function_exists('url')) {
     <?php if (isset($_GET['success'])): ?>
         <div class="alert alert-success">
             <?php
-            $message = match($_GET['success']) {
+            $message = match ($_GET['success']) {
                 'created' => 'Tour created successfully!',
                 'updated' => 'Tour updated successfully!',
                 'deleted' => 'Tour deleted successfully!',
@@ -34,7 +34,7 @@ if (!function_exists('url')) {
     <?php if (isset($_GET['error'])): ?>
         <div class="alert alert-error">
             <?php
-            $message = match($_GET['error']) {
+            $message = match ($_GET['error']) {
                 'invalid_data' => 'Please provide valid tour information.',
                 'create_failed' => 'Failed to create tour. Please try again.',
                 'update_failed' => 'Failed to update tour. Please try again.',
@@ -102,16 +102,19 @@ if (!function_exists('url')) {
                                        min="0" max="10000" step="0.01" required>
                             </td>
                             <td>
-                                <textarea name="description" rows="2" maxlength="255"><?php echo htmlspecialchars($tour['description']); ?></textarea>
+                                <textarea name="description" rows="2"
+                                          maxlength="255"><?php echo htmlspecialchars($tour['description']); ?></textarea>
                             </td>
                             <td>
                                 <input type="hidden" name="tour_id" value="<?php echo $tour['tour_id']; ?>">
                                 <button type="submit" name="save" class="btn btn-primary btn-small">Save</button>
                         </form>
-                        <form method="post" action="<?php echo url('/admin?resource=tours&action=delete'); ?>" style="display:inline;">
+                        <form method="post" action="<?php echo url('/admin?resource=tours&action=delete'); ?>"
+                              style="display:inline;">
                             <input type="hidden" name="delete_id" value="<?php echo $tour['tour_id']; ?>">
                             <button type="submit" class="btn btn-danger btn-small"
-                                    onclick="return confirm('Are you sure you want to delete this tour?')">Delete</button>
+                                    onclick="return confirm('Are you sure you want to delete this tour?')">Delete
+                            </button>
                             </td>
                         </form>
                     </tr>

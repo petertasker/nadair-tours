@@ -1,9 +1,8 @@
 <?php
 
-function renderToursAsManager($tours)
+function renderToursAsManager($tours): void
 {
-    while ($tour = $tours->fetch_assoc())
-    {
+    while ($tour = $tours->fetch_assoc()) {
         $id = htmlspecialchars($tour["tour_id"]);
         $name = htmlspecialchars($tour["name"]);
         $price = htmlspecialchars($tour["price"]);

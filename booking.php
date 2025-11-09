@@ -14,7 +14,6 @@ $action = $_GET['action'] ?? 'form';
 switch ($action) {
     case 'create':
         $controller->create();
-        break;
     case 'form':
     default:
         $controller->showForm();

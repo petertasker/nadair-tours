@@ -15,7 +15,7 @@
     <?php if (isset($_GET['success'])): ?>
         <div class="alert alert-success">
             <?php
-            $message = match($_GET['success']) {
+            $message = match ($_GET['success']) {
                 'status_updated' => 'Booking status updated successfully!',
                 'deleted' => 'Booking deleted successfully!',
                 default => 'Operation completed successfully!'
@@ -28,7 +28,7 @@
     <?php if (isset($_GET['error'])): ?>
         <div class="alert alert-error">
             <?php
-            $message = match($_GET['error']) {
+            $message = match ($_GET['error']) {
                 'invalid_data' => 'Invalid data provided.',
                 'update_failed' => 'Failed to update booking.',
                 'delete_failed' => 'Failed to delete booking.',
@@ -70,15 +70,18 @@
                     <td><?php echo htmlspecialchars($booking['number_of_people']); ?></td>
                     <td>£<?php echo number_format($booking['total_price'], 2); ?></td>
                     <td>
-                        <form method="post" action="/admin.php?resource=bookings&action=update_status" style="display: inline;">
+                        <form method="post" action="/admin.php?resource=bookings&action=update_status"
+                              style="display: inline;">
                             <input type="hidden" name="booking_id" value="<?php echo $booking['booking_id']; ?>">
                         </form>
                     </td>
                     <td>
-                        <form method="post" action="/admin.php?resource=bookings&action=delete" style="display: inline;">
+                        <form method="post" action="/admin.php?resource=bookings&action=delete"
+                              style="display: inline;">
                             <input type="hidden" name="delete_id" value="<?php echo $booking['booking_id']; ?>">
                             <button type="submit" class="btn btn-danger btn-small"
-                                    onclick="return confirm('Delete this booking?')">Delete</button>
+                                    onclick="return confirm('Delete this booking?')">Delete
+                            </button>
                         </form>
                     </td>
                 </tr>

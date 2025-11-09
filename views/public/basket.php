@@ -2,7 +2,9 @@
 if (!function_exists('url')) {
     require_once __DIR__ . '/../../config/config.php';
 }
+
 use models\Basket;
+
 $basket = new Basket();
 $itemCount = $basket->getItemCount();
 ?>
@@ -22,7 +24,7 @@ $itemCount = $basket->getItemCount();
     <?php if (isset($_GET['success'])): ?>
         <div class="alert alert-success">
             <?php
-            $message = match($_GET['success']) {
+            $message = match ($_GET['success']) {
                 'added' => 'Tour added to basket!',
                 'removed' => 'Item removed from basket.',
                 'updated' => 'Basket updated successfully.',
@@ -41,7 +43,7 @@ $itemCount = $basket->getItemCount();
     <?php if (isset($_GET['error'])): ?>
         <div class="alert alert-error">
             <?php
-            $message = match($_GET['error']) {
+            $message = match ($_GET['error']) {
                 'empty_basket' => 'Your basket is empty.',
                 'missing_info' => 'Please provide your name and email.',
                 default => 'An error occurred.'
@@ -82,7 +84,8 @@ $itemCount = $basket->getItemCount();
                         </td>
                         <td>£<?php echo number_format($item['subtotal'], 2); ?></td>
                         <td>
-                            <form method="post" action="<?php echo url('/basket?action=remove'); ?>" style="display: inline;">
+                            <form method="post" action="<?php echo url('/basket?action=remove'); ?>"
+                                  style="display: inline;">
                                 <input type="hidden" name="remove_key" value="<?php echo $key; ?>">
                                 <button type="submit" class="btn btn-danger btn-small">Remove</button>
                             </form>

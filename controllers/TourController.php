@@ -1,6 +1,8 @@
 <?php
+
 namespace controller;
 
+use Exception;
 use JetBrains\PhpStorm\NoReturn;
 use models\Database;
 use models\Tour;
@@ -9,17 +11,21 @@ require_once __DIR__ . '/../config/config.php';
 
 class TourController
 {
-    private $db;
-    private $tour;
+    private Database $db;
+    private Tour $tour;
 
+    /**
+     * @throws Exception
+     */
     public function __construct()
     {
         $this->db = new Database();
         $this->tour = new Tour($this->db->connect());
     }
 
+
     // PUBLIC: Display tours for customers
-    public function publicIndex()
+    public function publicIndex(): void
     {
         $tours = $this->tour->getAll();
         $pageTitle = "Available Tours";
@@ -27,8 +33,9 @@ class TourController
         require_once __DIR__ . '/../views/public/tours.php';
     }
 
+
     // ADMIN: Display tours management page
-    public function index()
+    public function index(): void
     {
         $tours = $this->tour->getAll();
         $pageTitle = "Manage Tours";
@@ -37,11 +44,12 @@ class TourController
     }
 
     // Handle tour creation
-    public function create()
+    #[NoReturn]
+    public function create(): void
     {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['add'])) {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['add']))
+        {
             $this->redirect('/admin.php?resource=tours');
-            return;
         }
 
         $name = trim($_POST['name'] ?? '');
@@ -64,11 +72,20 @@ class TourController
     }
 
     // Handle tour update
-    public function update()
+
+    #[NoReturn]
+    private function redirect($url): void
+    {
+        redirect($url);
+    }
+
+    // Handle tour deletion
+
+    #[NoReturn]
+    public function update(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['save'])) {
             $this->redirect('/admin.php?resource=tours');
-            return;
         }
 
         $id = (int)($_POST['tour_id'] ?? 0);
@@ -92,12 +109,11 @@ class TourController
         }
     }
 
-    // Handle tour deletion
-    public function delete()
+    #[NoReturn]
+    public function delete(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['delete_id'])) {
             $this->redirect('/admin.php?resource=tours');
-            return;
         }
 
         $id = (int)($_POST['delete_id'] ?? 0);
@@ -115,11 +131,6 @@ class TourController
         }
     }
 
-    #[NoReturn]
-    private function redirect($url): void
-    {
-        redirect($url);
-    }
 
     public function __destruct()
     {

@@ -1,24 +1,29 @@
 <?php
+
 namespace models;
 
+use Exception;
 use mysqli;
 use mysqli_sql_exception;
 
 class Database
 {
-    private $serverName;
-    private $userName;
-    private $databaseName;
-    private $password;
-    private $connection = null;
+    private string $serverName;
+    private string $userName;
+    private string $databaseName;
+    private string $password;
+    private ?mysqli $connection = null;
 
+    /**
+     * @throws Exception
+     */
     public function __construct()
     {
         // Load database credentials from config file
         $configFile = __DIR__ . '/../config/database.php';
 
         if (!file_exists($configFile)) {
-            throw new \Exception("Database config file not found. Please copy config/database.example.php to config/database.php and update credentials.");
+            throw new Exception("Database config file not found. Please copy config/database.example.php to config/database.php and update credentials.");
         }
 
         $config = require $configFile;
@@ -29,13 +34,11 @@ class Database
         $this->databaseName = $config['database'];
     }
 
-    public function connect()
+    /**
+     * @throws Exception
+     */
+    public function connect(): ?mysqli
     {
-        // Only create connection if it doesn't exist
-        if ($this->connection !== null) {
-            return $this->connection;
-        }
-
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
         try {
@@ -51,28 +54,21 @@ class Database
 
         } catch (mysqli_sql_exception $e) {
             error_log("Database connection failed: " . $e->getMessage());
-            throw new \Exception("Database connection failed");
+            throw new Exception("Database connection failed");
         }
     }
 
-    public function getConnection()
+
+    public function __destruct()
     {
-        if ($this->connection === null) {
-            $this->connect();
-        }
-        return $this->connection;
+        $this->close();
     }
 
-    public function close()
+    public function close(): void
     {
         if ($this->connection !== null) {
             $this->connection->close();
             $this->connection = null;
         }
-    }
-
-    public function __destruct()
-    {
-        $this->close();
     }
 }

@@ -4,23 +4,21 @@ namespace models;
 
 class Basket
 {
-    private $session_key = "tour_basket";
+    private string $session_key = "tour_basket";
 
     public function __construct()
     {
-        if (session_status() === PHP_SESSION_NONE)
-        {
+        if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
-        if (!isset($_SESSION[$this->session_key]))
-        {
+        if (!isset($_SESSION[$this->session_key])) {
             $_SESSION[$this->session_key] = [];
         }
     }
 
 
-    public function addTour($tour_id, $tour_name, $tour_price, $number_of_people, $booking_date)
+    public function addTour($tour_id, $tour_name, $tour_price, $number_of_people, $booking_date): void
     {
         $item = [
             'tour_id' => $tour_id,
@@ -36,30 +34,26 @@ class Basket
         $_SESSION[$this->session_key][$key] = $item;
     }
 
+    public function getItemCount(): int
+    {
+        return count($_SESSION[$this->session_key] ?? []);
+    }
+
+    public function getTotal()
+    {
+        $total = 0;
+        foreach ($this->getItems() as $item) {
+            $total += $item["subtotal"];
+        }
+        return $total;
+    }
 
     public function getItems()
     {
         return $_SESSION[$this->session_key] ?? [];
     }
 
-
-    public function getItemCount()
-    {
-        return count($_SESSION[$this->session_key] ?? []);
-    }
-
-
-    public function getTotal()
-    {
-        $total = 0;
-        foreach ($this->getItems() as $item)
-        {
-            $total += $item["subtotal"];
-        }
-        return $total;
-    }
-
-    public function removeItem($key)
+    public function removeItem($key): void
     {
         if (isset($_SESSION[$this->session_key][$key])) {
             unset($_SESSION[$this->session_key][$key]);
@@ -67,7 +61,7 @@ class Basket
     }
 
 
-    public function updateQuantity($key, $number_of_people)
+    public function updateQuantity($key, $number_of_people): void
     {
         if (isset($_SESSION[$this->session_key][$key])) {
             $_SESSION[$this->session_key][$key]['number_of_people'] = $number_of_people;
@@ -77,13 +71,13 @@ class Basket
     }
 
 
-    public function clear()
+    public function clear(): void
     {
         $_SESSION[$this->session_key] = [];
     }
 
 
-    public function isEmpty()
+    public function isEmpty(): bool
     {
         return empty($_SESSION[$this->session_key]);
     }

@@ -19,7 +19,7 @@ if (!function_exists('url')) {
     <?php if (isset($_GET['error'])): ?>
         <div class="alert alert-error">
             <?php
-            $message = match($_GET['error']) {
+            $message = match ($_GET['error']) {
                 'invalid_data' => 'Please fill in all required fields.',
                 'tour_not_found' => 'Selected tour not found.',
                 default => 'An error occurred.'
@@ -39,7 +39,8 @@ if (!function_exists('url')) {
                             value="<?php echo $tour['tour_id']; ?>"
                             data-price="<?php echo $tour['price']; ?>"
                             <?php echo ($selectedTour && $selectedTour['tour_id'] == $tour['tour_id']) ? 'selected' : ''; ?>>
-                        <?php echo htmlspecialchars($tour['name']); ?> - £<?php echo number_format($tour['price'], 2); ?>
+                        <?php echo htmlspecialchars($tour['name']); ?> -
+                        £<?php echo number_format($tour['price'], 2); ?>
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -81,7 +82,7 @@ if (!function_exists('url')) {
         document.getElementById('total').textContent = total.toFixed(2);
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         updateTotal();
     });
 </script>

@@ -1,21 +1,20 @@
 <?php
+
 namespace models;
 
 use mysqli;
 
 class Booking
 {
-    private $connection;
-    private $table = 'Booking';
-
-    public $booking_id;
-    public $tour_id;
-    public $customer_name;
-    public $customer_email;
-    public $booking_date;
-    public $number_of_people;
-    public $total_price;
-    public $created_at;
+    public int $booking_id;
+    public int $tour_id;
+    public string $customer_name;
+    public string $customer_email;
+    public string $booking_date;
+    public int $number_of_people;
+    public float $total_price;
+    private mysqli $connection;
+    private string $table = 'Booking';
 
     public function __construct(mysqli $connection)
     {
@@ -23,10 +22,10 @@ class Booking
     }
 
     // Get all bookings with tour info
-    public function getAll()
+    public function getAll(): array
     {
         $query = "SELECT b.*, t.name as tour_name 
-                  FROM {$this->table} b 
+                  FROM $this->table b 
                   LEFT JOIN Tour t ON b.tour_id = t.tour_id 
                   ORDER BY b.created_at DESC";
 
@@ -38,27 +37,11 @@ class Booking
         return $bookings;
     }
 
-    // Get booking by ID
-    public function getById($id)
-    {
-        $query = "SELECT b.*, t.name as tour_name 
-                  FROM {$this->table} b 
-                  LEFT JOIN Tour t ON b.tour_id = t.tour_id 
-                  WHERE b.booking_id = ?";
-
-        $stmt = $this->connection->prepare($query);
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $booking = $result->fetch_assoc();
-        $stmt->close();
-        return $booking;
-    }
 
     // Create new booking
-    public function create()
+    public function create(): bool
     {
-        $query = "INSERT INTO {$this->table} 
+        $query = "INSERT INTO $this->table 
                   (tour_id, customer_name, customer_email, booking_date, number_of_people, total_price) 
                   VALUES (?, ?, ?, ?, ?, ?)";
 
@@ -83,9 +66,9 @@ class Booking
     }
 
     // Update booking
-    public function update()
+    public function update(): bool
     {
-        $query = "UPDATE {$this->table} 
+        $query = "UPDATE $this->table 
                   SET tour_id = ?, customer_name = ?, customer_email = ?, 
                       booking_date = ?, number_of_people = ?, total_price = ? 
                   WHERE booking_id = ?";
@@ -107,9 +90,9 @@ class Booking
     }
 
     // Delete booking
-    public function delete()
+    public function delete(): bool
     {
-        $stmt = $this->connection->prepare("DELETE FROM {$this->table} WHERE booking_id = ?");
+        $stmt = $this->connection->prepare("DELETE FROM $this->table WHERE booking_id = ?");
         $stmt->bind_param("i", $this->booking_id);
         $success = $stmt->execute();
         $stmt->close();

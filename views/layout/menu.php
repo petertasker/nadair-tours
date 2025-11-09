@@ -4,7 +4,9 @@ if (!function_exists('url')) {
 }
 
 require_once __DIR__ . '/../../models/Basket.php';
+
 use models\Basket;
+
 $basket = new Basket();
 $itemCount = $basket->getItemCount();
 ?>
